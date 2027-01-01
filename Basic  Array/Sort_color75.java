@@ -30,12 +30,80 @@
 import java.util.Arrays;
 
 public class Sort_color75 {
-    public void sortColors(int[] nums) {
-        
+    public static  void sortColors(int[] nums) {
+         
+        //  int zero = 0;
+        // int one = 0;
+        // int two = 0;
+
+        // // Step 1: Count 0, 1 and 2
+        // for (int i = 0; i < nums.length; i++) {
+        //     if (nums[i] == 0) {
+        //         zero++;
+        //     } else if (nums[i] == 1) {
+        //         one++;
+        //     } else {
+        //         two++;
+        //     }
+        // }
+
+        // // Step 2: Insert 0s
+        // int index = 0;
+
+        // for (int i = 0; i < zero; i++) {
+        //     nums[index] = 0;
+        //     index++;
+        // }
+
+        // // Step 3: Insert 1s
+        // for (int i = 0; i < one; i++) {
+        //     nums[index] = 1;
+        //     index++;
+        // }
+
+        // // Step 4: Insert 2s
+        // for (int i = 0; i < two; i++) {
+        //     nums[index] = 2;
+        //     index++;
+        // }
+        // System.out.println(Arrays.toString(nums));
+
+
+        int low =0;
+        int mid =0 ;
+        int high= nums.length-1;
+
+        while(mid<=high){
+
+            if(nums[mid]==0){
+                int temp = nums[low];
+                nums[low]=nums[mid];
+                nums[mid]=nums[temp];
+
+                low++;
+                mid++;
+            }
+            else if( nums[mid]==1){
+                mid++;
+            }else{
+                int temp = nums[high];
+                nums[high]=nums[mid];
+                nums[mid]=temp;
+
+                mid++;
+                high--;
+
+            }
+            
+
+        }System.out.println(Arrays.toString(nums));
     }
+
+    
     public static void main(String[] args) {
         int arr [] ={2,0,2,1,1,0};
-        Arrays.sort(arr);
-        System.out.println(Arrays.toString(arr));
-    }
+        // Arrays.sort(arr);
+        sortColors(arr);
+        
+    }   
 }
